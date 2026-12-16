@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { SignupNotice } from "../SignupNotice";
 import { Button, SelectField, TextField } from "@/components/ui";
 import { ctaFormMode } from "@/config/site";
 import { submitEarlyAccess, validateRequired, validateWorkEmail } from "@/lib/forms";
@@ -28,6 +29,9 @@ const IDS: Record<FieldName, string> = {
 
 /** Small client leaf: validates on submit, focuses the first invalid field, announces the result. */
 export function EarlyAccessForm() {
+  const [ready, setReady] = useState(false);
+  const sending = useRef(false);
+  useEffect(() => setReady(true), []);
   const full = ctaFormMode === "full";
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<Status>("idle");
@@ -51,7 +55,7 @@ export function EarlyAccessForm() {
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (status === "submitting") return;
+    if (!ready || sending.current || status === "success") return;
     const data = new FormData(e.currentTarget);
     const get = (k: string) => String(data.get(k) ?? "");
 
@@ -70,6 +74,7 @@ export function EarlyAccessForm() {
       return;
     }
 
+    sending.current = true;
     setStatus("submitting");
     setServerError("");
     try {
@@ -84,12 +89,14 @@ export function EarlyAccessForm() {
     } catch (err) {
       setServerError(err instanceof Error && err.message ? err.message : "Something went wrong. Please try again.");
       setStatus("error");
+    } finally {
+      sending.current = false;
     }
   }
 
   return (
     <>
-      <form onSubmit={onSubmit} noValidate hidden={status === "success"} className={styles.form}>
+      <form method="post" aria-describedby="cta-consent" onSubmit={onSubmit} noValidate hidden={status === "success"} className={styles.form}>
         <div className={`${styles.fields} ${full ? "" : styles.single}`}>
           {full ? (
             <TextField
@@ -109,6 +116,8 @@ export function EarlyAccessForm() {
             type="email"
             autoComplete="email"
             inputMode="email"
+            maxLength={254}
+            disabled={!ready || status === "submitting"}
             required
             error={errors.email}
           />
@@ -143,10 +152,10 @@ export function EarlyAccessForm() {
         </div>
 
         <div className={styles.actions}>
-          <Button type="submit" block loading={status === "submitting"}>
-            Request early access
+          <Button type="submit" disabled={!ready} block loading={status === "submitting"}>
+            Join early access
           </Button>
-          <p className={`t-label-sm ${styles.caption}`}>No spam. Just a personal note when your place is ready.</p>
+          <SignupNotice id="cta-consent" />
         </div>
       </form>
 
@@ -156,7 +165,7 @@ export function EarlyAccessForm() {
           <div ref={messageRef} tabIndex={-1} className={styles.success}>
             <p className={`t-h2 ${styles.successTitle}`}>You’re on the list.</p>
             <p className={`t-body ${styles.successBody}`}>
-              Thanks for your interest. We’ll be in touch personally when your place is ready.
+              We’ll email you when early access opens.
             </p>
           </div>
         ) : null}

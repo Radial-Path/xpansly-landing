@@ -1,5 +1,6 @@
-import { Button, Chip, Section } from "@/components/ui";
+import { Chip, Section } from "@/components/ui";
 import { sectionIds } from "@/config/site";
+import { HeroForm } from "./HeroForm";
 import { HeroVisual } from "./HeroVisual";
 import { PlanetCanvas } from "@/components/ui/PlanetArt/PlanetCanvas";
 import { HERO_SCENE } from "@/components/ui/PlanetArt/scenes";
@@ -44,7 +45,7 @@ export function Hero() {
         <div className={`grid ${styles.grid}`}>
           <div className={styles.copy}>
             <div className={styles.intro}>
-              <Chip className={styles.chip}>Early access coming soon</Chip>
+              <Chip className={styles.chip}>Now opening early access</Chip>
               <h1 id="hero-title" className={`t-display ${styles.title}`}>
                 Orchestrate everything. <br />
                 Own the outcome.
@@ -56,9 +57,7 @@ export function Hero() {
               deal is done.
             </p>
             <div className={styles.signup}>
-              <div>
-                <Button href={`#${sectionIds.seeItInAction}`}>See it in action</Button>
-              </div>
+              <HeroForm />
               <p className={`t-label ${styles.caption}`}>
                 For B2B SaaS and tech teams, and the agencies that grow them
               </p>

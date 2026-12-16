@@ -5,7 +5,7 @@ Next.js App Router + TypeScript, CSS Modules on a token layer, React Three Fiber
 GSAP ScrollTrigger + Lenis for scroll. Static export.
 
 ```bash
-npm install
+npm ci
 npm run dev      # http://localhost:3000
 npm run build    # static site in ./out
 npm run lint
@@ -19,11 +19,20 @@ npm run lint
 - `src/components/sections/*`: one folder per page section.
 - `src/components/sections/Problem/three`: the 3D cube mark (`config.ts` switches chrome / glass).
 - `src/config/site.ts`: metadata, section anchors, `ctaFormMode` ("full" or "email").
-- `src/lib/forms.ts`: validation and the placeholder `submitEarlyAccess` (TODO: real endpoint).
+- `src/lib/forms.ts`: work email validation and submission to Radial Path’s dedicated Xpansly form in HubSpot.
 - `docs/spec`: Figma specs per section; `docs/xpansly-dither-cube-scroll-brief.md`: 3D brief.
 
-## Deploying
-Serve `./out` from any static host with brotli or gzip compression enabled.
+## Production on Cloudflare
+
+Push reviewed changes to `codex/cloudflare-landing` in `Radial-Path/xpansly-landing` to release the landing page. The `Publish xpansly.ai` workflow runs lint, form tests and a root-path export with Node 24. A separate job deploys only the resulting `out/` artifact to the existing `xpansly-landing` Worker. The workflow checks the live homepage against the uploaded file.
+
+The GitHub environment `production` allows only that branch. It uses the variable `CLOUDFLARE_ACCOUNT_ID` and the environment secret `CLOUDFLARE_API_TOKEN` for this Worker. Keep website routes and HTTPS redirects in Cloudflare. Never put a token in the Next.js app. To roll back, revert the release commit on the production branch and verify the new run.
+
+Both sign-up forms accept work email only. They use the public HubSpot Forms endpoint, with the privacy notice shown at submission. They do not enrol contacts in a newsletter. Keep `ctaFormMode` set to `email` unless the HubSpot form, payload and notice change together. Run `node --test --test-concurrency=2 tests/*.test.mjs` to test with mocked submissions.
+
+Keep `xpansly.ai` registered under additional site domains in Radial Path’s HubSpot account. For a new domain, check a consented test under the Xpansly form’s Submissions and Spam tabs. An HTTP success response alone does not prove a contact reached the CRM.
+
+The repository root contains an upstream prototype built for a different path. Sync upstream changes into `main`, then review and merge the relevant changes into the production branch. Avoid serving the root files directly.
 
 ## Prototype on GitHub Pages
 Every push to `main` runs `.github/workflows/deploy-pages.yml`, which builds the site with

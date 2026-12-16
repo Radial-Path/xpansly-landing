@@ -3,6 +3,7 @@
 export const site = {
   name: "Xpansly",
   url: "https://xpansly.ai",
+  privacyUrl: "https://radialpath.com/privacy-policy",
   title: "Xpansly | The GTM Operating System for B2B Growth",
   description:
     "Xpansly is the GTM Operating System for B2B growth. See every account and everyone in the buying committee in one system.",
@@ -24,6 +25,6 @@ export const sectionIds = {
  * CTA form fields.
  * "full"  = Name, Work email, Company, Role (as designed in Figma).
  * "email" = single work-email field (product principle for sign-up).
- * OPEN DECISION: confirm with product which one ships.
+ * RP’s Xpansly form accepts work email only.
  */
-export const ctaFormMode: "full" | "email" = "full";
+export const ctaFormMode: "full" | "email" = "email";

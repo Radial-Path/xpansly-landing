@@ -1,7 +1,8 @@
 import { Chip, Section } from "@/components/ui";
 import { PlanetCanvas } from "@/components/ui/PlanetArt/PlanetCanvas";
 import { SIGNUP_SCENE } from "@/components/ui/PlanetArt/scenes";
-import { sectionIds } from "@/config/site";
+import { EarlyAccessForm } from "./EarlyAccessForm";
+import { sectionIds, site } from "@/config/site";
 import styles from "./CtaFooter.module.css";
 import { ASSETS } from "@/lib/paths";
 
@@ -48,11 +49,16 @@ export function CtaSection() {
           <div className={styles.intro}>
             <Chip>Early access</Chip>
             <h2 id="cta-title" className={`t-display ${styles.title}`}>
-              Coming soon.
+              Be first in.
             </h2>
             <p className={`t-body-lg ${styles.lede}`}>
-              Sign-ups are currently paused. We’ll open Xpansly to a small group of B2B tech teams first.
+              We’re opening Xpansly to a small group of B2B tech teams first. Join the list to hear when a place is available.
             </p>
+          </div>
+          <div className={`glass glass-rim ${styles.formGlass}`}>
+            <div className={styles.formCard}>
+              <EarlyAccessForm />
+            </div>
           </div>
         </div>
       </div>
@@ -75,7 +81,8 @@ export function SiteFooter() {
         className={styles.logo}
       />
       <p className={`t-label-sm ${styles.legal}`}>
-        © 2026 Xpansly · GDPR-native · Built in the UK
+        © 2026 Xpansly · GDPR-native · Built in the UK ·{" "}
+        <a className={styles.link} href={site.privacyUrl}>Privacy policy</a>
       </p>
     </footer>
   );

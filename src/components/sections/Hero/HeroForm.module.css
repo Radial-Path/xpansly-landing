@@ -42,6 +42,7 @@
   }
 }
 
+.form[hidden],
 .message:empty {
   display: none;
 }

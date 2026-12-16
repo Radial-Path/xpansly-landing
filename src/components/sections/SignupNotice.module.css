@@ -1,0 +1,10 @@
+.notice {
+  color: var(--neutral-300);
+  line-height: 1.5;
+}
+
+.notice a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
