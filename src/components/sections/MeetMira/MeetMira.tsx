@@ -4,12 +4,12 @@ import styles from "./MeetMira.module.css";
 import { ASSETS } from "@/lib/paths";
 
 const photoWidths = [640, 1024] as const;
-const kpiWidths = [412, 684] as const;
+const kpiWidths = [412, 684, 880] as const;
 
 const set = (base: string, widths: readonly number[], ext: "avif" | "webp") =>
   widths.map((w) => `${ASSETS}/mira/${base}-${w}.${ext} ${w}w`).join(", ");
 
-/** Meet Mira (Figma 849:150): photo panel with KPI card on the left, green copy panel on the right. */
+/** Meet Mira (Figma 849:150; card from V2 962:858): photo panel with Mira’s read card on the left, green copy panel on the right. */
 export function MeetMira() {
   return (
     <Section id={sectionIds.mira} labelledBy="mira-title" className={styles.section}>
@@ -29,13 +29,13 @@ export function MeetMira() {
             />
           </picture>
           <picture className={styles.kpi}>
-            <source type="image/avif" srcSet={set("mira-kpi", kpiWidths, "avif")} sizes="(min-width: 768px) 412px, 80vw" />
-            <source type="image/webp" srcSet={set("mira-kpi", kpiWidths, "webp")} sizes="(min-width: 768px) 412px, 80vw" />
+            <source type="image/avif" srcSet={set("mira-kpi", kpiWidths, "avif")} sizes="(min-width: 768px) 440px, 80vw" />
+            <source type="image/webp" srcSet={set("mira-kpi", kpiWidths, "webp")} sizes="(min-width: 768px) 440px, 80vw" />
             <img
-              src={`${ASSETS}/mira/mira-kpi-684.webp`}
-              alt="Dashboard card showing new users, unique users, week 1 retention and session length against the previous 28 days"
-              width={412}
-              height={205}
+              src={`${ASSETS}/mira/mira-kpi-880.webp`}
+              alt="Mira’s read on Halcyon Ports: a fit, but not yet on timing, because only 1 of 3 committee roles is held. CFO and Security Evaluator are still open; Owen Pryce is Head of Procurement."
+              width={440}
+              height={346}
               loading="lazy"
               decoding="async"
               className={styles.kpiImg}

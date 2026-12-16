@@ -8,19 +8,19 @@ const cards: HowItWorksCardProps[] = [
     title: "Map the committee",
     body: "Xpansly builds a live picture of each target account: who’s involved in the decision, what they care about and how engaged they are.",
     image: "map-the-committee",
-    alt: "Xpansly buying committee view for Northwind showing four of six people engaged, with a note that Mira added IT Security",
+    alt: "Xpansly buying committee view for Wrenfold showing four of six people engaged, with a note that Mira added IT Security",
   },
   {
     title: "Read the signals",
     body: "Website visits, replies, content and ad engagement, new hires. Mira reads them together and works out what they mean for each account.",
     image: "read-the-signals",
-    alt: "Xpansly signals feed for Northwind listing a pricing page visit, a CFO reply, ad engagement and a new hire, with a Mira account summary",
+    alt: "Xpansly signals feed for Wrenfold listing a pricing page visit, a CFO reply, ad engagement and a new hire, with a Mira account summary",
   },
   {
     title: "Coordinate the next move",
     body: "Mira plans what should happen next for each person, across email, LinkedIn, paid media and your website.",
     image: "coordinate-the-next-move",
-    alt: "Team channel where Mira shares a three-step plan for Northwind and an approval bar reads 3 moves ready",
+    alt: "Team channel where Mira shares a three-step plan for Wrenfold and an approval bar reads 3 moves ready",
   },
   {
     title: "Learn from every outcome",

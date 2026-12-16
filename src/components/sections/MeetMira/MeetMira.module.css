@@ -33,9 +33,9 @@
   position: relative;
   display: block;
   width: 86%;
-  aspect-ratio: 412 / 205;
-  border-radius: calc(6 * var(--u));
-  box-shadow: 0 calc(8 * var(--u)) calc(24 * var(--u)) rgb(0 0 0 / 0.18);
+  /* V2 card (Figma 962:858): 440 x 346, radius 12, 1px white/10% border baked into the export, no shadow. */
+  aspect-ratio: 440 / 346;
+  border-radius: calc(12 * var(--u));
   overflow: hidden;
 }
 
@@ -114,7 +114,7 @@
   }
 
   .kpi {
-    width: calc(412 * var(--u));
+    width: calc(440 * var(--u));
   }
 
   .copy {

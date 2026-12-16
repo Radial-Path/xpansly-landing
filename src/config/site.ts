@@ -13,6 +13,7 @@ export const sectionIds = {
   hero: "top",
   problem: "the-problem",
   howItWorks: "how-it-works",
+  seeItInAction: "see-it-in-action",
   mira: "meet-mira",
   outcome: "the-outcome",
   whoItsFor: "who-its-for",

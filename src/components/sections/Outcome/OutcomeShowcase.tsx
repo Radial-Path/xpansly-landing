@@ -12,21 +12,21 @@ const steps = [
     tab: "Reporting",
     title: "Account-level reporting",
     body: "See pipeline by account and by committee, with every person’s engagement in one view.",
-    alt: "Weekly reporting view in the Xpansly app listing Northwind, Argo Data, Helix Cloud and Pallas AI by how much of each buying committee is engaged",
+    alt: "Accounts table in the Xpansly app listing Carrow Analytics, Wrenfold Logistics, Lumen Freight, Tessellate Labs, Brightwell Payroll and Halcyon Ports, with how much of each buying committee is covered and the Path each one is on",
   },
   {
     n: "02",
     tab: "Forecast",
     title: "Forecast with confidence",
     body: "Know which accounts are moving towards a decision, and how sure you can be about each one.",
-    alt: "Quarterly forecast view in the Xpansly app with a bar chart and accounts ranked by confidence: High for Northwind, Medium for Helix Cloud, Low for Pallas AI",
+    alt: "Horizon view in the Xpansly app charting companies in a Path toward a 12-month target of 120, with what it is worth: £197M to £211M serviceable value, about £2.9M for the target, £168,000 in open deals and £64,000 in deals that moved after a Path",
   },
   {
     n: "03",
     tab: "Source of truth",
     title: "One source of truth",
     body: "One data layer underneath everything, so the numbers match wherever you look.",
-    alt: "Data sync view in the Xpansly app showing CRM, ads, email, website and LinkedIn feeding one data layer, with the same Northwind figure in the forecast and the board report",
+    alt: "Brain sources table in the Xpansly app: your website, a security overview, win and loss notes, a sales deck, a brand guide and call notes, with how Mira uses each one and whether it has been read",
   },
 ] as const;
 

@@ -2,6 +2,7 @@ import { Nav } from "@/components/sections/Nav/Nav";
 import { Hero } from "@/components/sections/Hero/Hero";
 import { Problem } from "@/components/sections/Problem/Problem";
 import { HowItWorks } from "@/components/sections/HowItWorks/HowItWorks";
+import { SeeItInAction } from "@/components/sections/SeeItInAction/SeeItInAction";
 import { MeetMira } from "@/components/sections/MeetMira/MeetMira";
 import { Outcome } from "@/components/sections/Outcome/Outcome";
 import { WhoItsFor } from "@/components/sections/WhoItsFor/WhoItsFor";
@@ -17,6 +18,7 @@ export default function Home() {
         <DitherBackdrop>
           <Problem />
           <HowItWorks />
+          <SeeItInAction />
           <MeetMira />
           <Outcome />
           <WhoItsFor />

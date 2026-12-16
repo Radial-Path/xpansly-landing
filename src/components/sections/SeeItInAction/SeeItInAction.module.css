@@ -1,0 +1,376 @@
+/*
+ * See it in action (Figma 967:4698 desktop, 962:573 mobile, step tab 973:614).
+ * Colours not in the token set are taken from the Figma frames and kept local.
+ */
+.section {
+  --siia-sub: #b3b3b3;
+  --siia-frame-bg: #141414;
+  --siia-frame-border: rgb(255 255 255 / 0.12);
+  --siia-url: #999999;
+  --siia-dot: rgb(255 255 255 / 0.2);
+  --siia-pause-border: rgb(255 255 255 / 0.2);
+  --siia-accent: #a855f7;
+  --siia-ring-glow: rgb(168 84 247 / 0.6);
+  --siia-track: rgb(255 255 255 / 0.15);
+  --siia-num: #8c8c8c;
+  --siia-title: #a6a6a6;
+  --siia-body: #808080;
+
+  padding-block: calc(80 * var(--u));
+}
+
+/* ---------- Header ---------- */
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: calc(32 * var(--u));
+  margin-bottom: calc(32 * var(--u));
+}
+
+.headline {
+  color: var(--white);
+}
+
+.sub {
+  color: var(--siia-sub);
+}
+
+/* ---------- Walkthrough ---------- */
+.walkthrough {
+  display: flex;
+  flex-direction: column;
+  gap: calc(32 * var(--u));
+}
+
+/* Mobile (Figma 962:573): no browser chrome, just the screen. */
+.frame {
+  position: relative;
+}
+
+.chrome {
+  display: none;
+}
+
+.screen {
+  position: relative;
+  aspect-ratio: 1200 / 750;
+  overflow: hidden;
+  background: var(--bg);
+  border-radius: calc(10 * var(--u));
+  /* The zoomed screen is clipped here; steps 02, 05 and 06 leave page-colour space on the right. */
+  isolation: isolate;
+}
+
+.screen:focus-visible {
+  outline-offset: 2px;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 400ms ease-in-out,
+    visibility 0s linear 400ms;
+}
+
+.layer[data-active] {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 400ms ease-in-out,
+    visibility 0s;
+}
+
+.shot {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Ring: hidden on mobile (Figma mobile shows the screen without zoom or ring). */
+.ring {
+  display: none;
+  position: absolute;
+  pointer-events: none;
+  border: 2px solid var(--siia-accent);
+  border-radius: calc(12 * var(--u));
+  filter: drop-shadow(0 0 calc(12 * var(--u)) var(--siia-ring-glow));
+}
+
+/* ---------- Pause / Play ---------- */
+.pause {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(6 * var(--u));
+  align-self: flex-start;
+  min-height: var(--min-tap);
+  padding: calc(6 * var(--u)) calc(12 * var(--u));
+  background: transparent;
+  border: 1px solid var(--siia-pause-border);
+  border-radius: var(--radius-pill);
+  color: var(--white);
+  font-family: var(--font-mono);
+  font-size: max(calc(13 * var(--u)), var(--min-label));
+  line-height: calc(16 / 13);
+  transition: border-color 150ms ease-out, background-color 150ms ease-out;
+}
+
+.pause:hover {
+  border-color: rgb(255 255 255 / 0.4);
+  background: rgb(255 255 255 / 0.06);
+}
+
+.icon {
+  width: calc(12 * var(--u));
+  height: calc(12 * var(--u));
+  min-width: 10px;
+  min-height: 10px;
+}
+
+.pauseChrome {
+  display: none;
+}
+
+/* ---------- Step tabs ---------- */
+/* Mobile: horizontal scroller (Figma 962:591), tabs 186.67 wide with 16 gaps. */
+.tabs {
+  display: flex;
+  gap: calc(16 * var(--u));
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  /* Bleed to the screen edge so tabs scroll under the margin, but start aligned with content. */
+  margin-inline: calc(-1 * var(--margin));
+  padding-inline: var(--margin);
+  scroll-padding-inline: var(--margin);
+}
+
+.tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.tab {
+  flex: 0 0 calc(186.67 * var(--u));
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(12 * var(--u));
+  padding: 0 0 calc(4 * var(--u));
+  background: none;
+  border: 0;
+  text-align: left;
+  scroll-snap-align: start;
+}
+
+.tab:focus-visible {
+  outline-offset: 6px;
+}
+
+.bar {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 2px;
+  overflow: hidden;
+  background: var(--siia-track);
+  transition: background-color 150ms ease-out;
+}
+
+.fill {
+  position: absolute;
+  inset: 0;
+  background: var(--siia-accent);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+.num {
+  color: var(--siia-num);
+  transition: color 150ms ease-out;
+}
+
+.title {
+  color: var(--siia-title);
+  font-size: max(calc(16 * var(--u)), var(--min-body));
+  line-height: calc(24 / 16);
+  transition: color 150ms ease-out;
+}
+
+.body {
+  color: var(--siia-body);
+  font-size: max(calc(14 * var(--u)), var(--min-caption));
+  line-height: calc(20 / 14);
+  transition: color 150ms ease-out;
+}
+
+.tab[data-active] .num,
+.tab[data-active] .title {
+  color: var(--white);
+}
+
+.tab[data-active] .body {
+  color: var(--siia-sub);
+}
+
+/* Hover (Figma 973:614 State=Hover) and keyboard focus on inactive tabs: white bar and text, no fill. */
+@media (hover: hover) {
+  .tab:not([data-active]):hover .bar {
+    background: var(--white);
+  }
+
+  .tab:not([data-active]):hover :is(.num, .title, .body) {
+    color: var(--white);
+  }
+}
+
+.tab:not([data-active]):focus-visible .bar {
+  background: var(--white);
+}
+
+.tab:not([data-active]):focus-visible :is(.num, .title, .body) {
+  color: var(--white);
+}
+
+/* Reduced motion: plain tabs, active bar full, ring shown statically over the focus area. */
+.walkthrough[data-reduced] .tab[data-active] .fill {
+  transform: none;
+}
+
+/* ---------- Tablet and up: browser frame, zoom and ring ---------- */
+@media (min-width: 768px) {
+  .section {
+    padding-block: calc(120 * var(--u));
+  }
+
+  .header {
+    align-items: center;
+    text-align: center;
+    gap: calc(24 * var(--u));
+    margin-bottom: calc(56 * var(--u));
+  }
+
+  .walkthrough {
+    gap: calc(48 * var(--u));
+  }
+
+  .frame {
+    background: var(--siia-frame-bg);
+    border: 1px solid var(--siia-frame-border);
+    border-radius: calc(16 * var(--u));
+    overflow: hidden;
+  }
+
+  .chrome {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: calc(48 * var(--u));
+    padding-inline: calc(20 * var(--u));
+  }
+
+  .dots {
+    display: flex;
+    gap: calc(8 * var(--u));
+  }
+
+  .dots span {
+    width: calc(10 * var(--u));
+    height: calc(10 * var(--u));
+    border-radius: 50%;
+    background: var(--siia-dot);
+  }
+
+  .url {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--siia-url);
+    font-family: var(--font-mono);
+    font-size: max(calc(13 * var(--u)), var(--min-label));
+    line-height: calc(16 / 13);
+  }
+
+  .screen {
+    border-radius: 0;
+  }
+
+  .ring {
+    display: block;
+    left: calc(50% - var(--ring-w) / 2);
+    top: calc(50% - var(--ring-h) / 2);
+    width: var(--ring-w);
+    height: var(--ring-h);
+    opacity: 0;
+  }
+
+  .walkthrough[data-reduced] .ring {
+    left: var(--ring-l);
+    top: var(--ring-t);
+    width: var(--ring-sw);
+    height: var(--ring-sh);
+    opacity: 1;
+  }
+
+  .pause {
+    min-height: 0;
+  }
+
+  .pauseChrome {
+    display: inline-flex;
+    align-self: center;
+  }
+
+  .pauseBelow {
+    display: none;
+  }
+
+  /* Tablet: two rows of three. */
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: calc(40 * var(--u)) calc(16 * var(--u));
+    overflow: visible;
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+
+  .tab {
+    flex: none;
+  }
+}
+
+/* ---------- Desktop (Figma 1440: frame 1202, tabs 1200 in six columns) ---------- */
+@media (min-width: 1200px) {
+  .section {
+    padding-block: calc(160 * var(--u));
+  }
+
+  .header {
+    margin-bottom: calc(64 * var(--u));
+  }
+
+  .walkthrough {
+    gap: calc(64 * var(--u));
+    width: calc(1202 * var(--u));
+    max-width: 100%;
+    margin-inline: auto;
+  }
+
+  .tabs {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: calc(16 * var(--u));
+    padding-inline: 1px;
+  }
+}
