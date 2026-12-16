@@ -1,0 +1,8 @@
+{
+  "name": "xpansly-deploy",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "cf": "1.1.0"
+  }
+}
