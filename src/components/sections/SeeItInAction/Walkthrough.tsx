@@ -7,6 +7,8 @@ import { SCREEN_H, SCREEN_W, STEP_MS, stepGeometry, steps } from "./steps";
 import styles from "./SeeItInAction.module.css";
 
 const ZOOM_MS = 1200;
+/** The ring fades in once the zoom has settled. */
+const RING_FADE_MS = 300;
 const EASE_IN_OUT = "cubic-bezier(0.42, 0, 0.58, 1)";
 const widths = [1200, 2400] as const;
 // The screen zooms up to 1.6x, so ask for the larger file a little earlier than its box needs.
@@ -94,7 +96,12 @@ export function Walkthrough() {
           easing: EASE_IN_OUT,
           fill: "forwards",
         }),
-        ring.animate([{ opacity: 0 }, { opacity: 1 }], { duration: ZOOM_MS, easing: EASE_IN_OUT, fill: "forwards" }),
+        ring.animate([{ opacity: 0 }, { opacity: 1 }], {
+          delay: ZOOM_MS,
+          duration: RING_FADE_MS,
+          easing: "ease-out",
+          fill: "both",
+        }),
       );
     }
     if (!reduced && fill) {
@@ -111,7 +118,7 @@ export function Walkthrough() {
       for (const a of list) {
         a.pause();
         // Paused by the user: show the step framed, with its timer at the start.
-        if (pausedRef.current && a !== list[list.length - 1]) a.currentTime = ZOOM_MS;
+        if (pausedRef.current && a !== list[list.length - 1]) a.currentTime = ZOOM_MS + RING_FADE_MS;
       }
     }
     anims.current = list;
