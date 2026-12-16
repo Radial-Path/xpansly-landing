@@ -46,7 +46,7 @@ export function Walkthrough() {
   const [cycle, setCycle] = useState(0);
   const [paused, setPaused] = useState(false);
   const [inView, setInView] = useState(false);
-  /** Screens are only requested once they are about to be shown (the first always). */
+  /** Screens are only requested once they are about to be shown (all lazy: the section is below the fold). */
   const [loaded, setLoaded] = useState<boolean[]>(() => steps.map((_, i) => i === 0));
 
   const running = !paused && inView && !reduced;
@@ -252,7 +252,7 @@ export function Walkthrough() {
                         alt={s.alt}
                         width={SCREEN_W}
                         height={SCREEN_H}
-                        loading={i === 0 ? "eager" : "lazy"}
+                        loading="lazy"
                         decoding="async"
                         className={styles.img}
                       />
