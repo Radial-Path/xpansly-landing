@@ -47,12 +47,13 @@ export function CtaSection() {
       <div className={`container grid ${styles.cta}`}>
         <div className={styles.content}>
           <div className={styles.intro}>
-            <Chip>Early access</Chip>
+            <Chip>Now opening early access</Chip>
             <h2 id="cta-title" className={`t-display ${styles.title}`}>
               Be first in.
             </h2>
             <p className={`t-body-lg ${styles.lede}`}>
-              We’re opening Xpansly to a small group of B2B tech teams first. Join the list to hear when a place is available.
+              We’re opening Xpansly to a small group of B2B tech teams first. Tell us a little about you and
+              we’ll be in touch personally.
             </p>
           </div>
           <div className={`glass glass-rim ${styles.formGlass}`}>

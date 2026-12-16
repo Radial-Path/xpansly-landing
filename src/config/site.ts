@@ -25,6 +25,6 @@ export const sectionIds = {
  * CTA form fields.
  * "full"  = Name, Work email, Company, Role (as designed in Figma).
  * "email" = single work-email field (product principle for sign-up).
- * RP’s Xpansly form accepts work email only.
+ * The hero stays email-only in both modes.
  */
-export const ctaFormMode: "full" | "email" = "email";
+export const ctaFormMode: "full" | "email" = "full";

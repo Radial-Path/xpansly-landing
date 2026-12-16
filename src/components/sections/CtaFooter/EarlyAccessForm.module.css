@@ -16,9 +16,13 @@
   gap: calc(20 * var(--u));
 }
 
-.caption {
-  color: var(--neutral-400);
+.actions p {
   text-align: center;
+  text-wrap: balance;
+}
+
+.actions a {
+  white-space: nowrap;
 }
 
 .status:empty {

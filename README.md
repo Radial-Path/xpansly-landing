@@ -28,7 +28,7 @@ Push reviewed changes to `codex/cloudflare-landing` in `Radial-Path/xpansly-land
 
 The GitHub environment `production` allows only that branch. It uses the variable `CLOUDFLARE_ACCOUNT_ID` and the environment secret `CLOUDFLARE_API_TOKEN` for this Worker. Keep website routes and HTTPS redirects in Cloudflare. Never put a token in the Next.js app. To roll back, revert the release commit on the production branch and verify the new run.
 
-Both sign-up forms accept work email only. They use the public HubSpot Forms endpoint, with the privacy notice shown at submission. They do not enrol contacts in a newsletter. Keep `ctaFormMode` set to `email` unless the HubSpot form, payload and notice change together. Run `node --test --test-concurrency=2 tests/*.test.mjs` to test with mocked submissions.
+The hero asks for work email only. The footer requires name, work email, company and role in `full` mode. Both use the same RP HubSpot form. Keep only `email` required in HubSpot so the hero works. The footer splits the name at the first space into `firstname` and `lastname`, omitting the latter for single names. It sends `company` and the selected `xpansly_role` without changing job titles. Keep `ROLES` in sync with the exact dropdown values in HubSpot. Each submission includes its on-page consent notice and makes no newsletter subscription changes. Run `node --test --test-concurrency=2 tests/*.test.mjs` to test with mocked submissions.
 
 Keep `xpansly.ai` registered under additional site domains in Radial Path’s HubSpot account. For a new domain, check a consented test under the Xpansly form’s Submissions and Spam tabs. An HTTP success response alone does not prove a contact reached the CRM.
 

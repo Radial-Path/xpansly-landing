@@ -4,17 +4,8 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { SignupNotice } from "../SignupNotice";
 import { Button, SelectField, TextField } from "@/components/ui";
 import { ctaFormMode } from "@/config/site";
-import { submitEarlyAccess, validateRequired, validateWorkEmail } from "@/lib/forms";
+import { ROLES, submitEarlyAccess, validateRequired, validateWorkEmail } from "@/lib/forms";
 import styles from "./EarlyAccessForm.module.css";
-
-const ROLES = [
-  "Founder / CEO",
-  "Head of Marketing / CMO",
-  "Marketing team member",
-  "Revenue / Sales leader",
-  "Agency or growth partner",
-  "Other",
-];
 
 type FieldName = "name" | "email" | "company" | "role";
 type Errors = Partial<Record<FieldName, string>>;
@@ -35,6 +26,7 @@ export function EarlyAccessForm() {
   const full = ctaFormMode === "full";
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<Status>("idle");
+  const disabled = !ready || status === "submitting";
   const [serverError, setServerError] = useState("");
   const [focusTick, setFocusTick] = useState(0);
   const messageRef = useRef<HTMLDivElement>(null);
@@ -63,7 +55,7 @@ export function EarlyAccessForm() {
     if (full) {
       next.name = validateRequired(get("name"), "name") ?? undefined;
       next.company = validateRequired(get("company"), "company") ?? undefined;
-      next.role = get("role") ? undefined : "Choose your role.";
+      next.role = ROLES.includes(get("role")) ? undefined : "Choose your role.";
     }
     next.email = validateWorkEmail(get("email")) ?? undefined;
     const clean = Object.fromEntries(Object.entries(next).filter(([, v]) => v)) as Errors;
@@ -78,13 +70,12 @@ export function EarlyAccessForm() {
     setStatus("submitting");
     setServerError("");
     try {
-      await submitEarlyAccess({
-        email: get("email").trim(),
-        ...(full
-          ? { name: get("name").trim(), company: get("company").trim(), role: get("role") }
-          : {}),
-        source: "cta",
-      });
+      const email = get("email").trim();
+      await submitEarlyAccess(
+        full
+          ? { source: "cta", mode: "full", email, name: get("name"), company: get("company"), role: get("role") }
+          : { source: "cta", mode: "email", email },
+      );
       setStatus("success");
     } catch (err) {
       setServerError(err instanceof Error && err.message ? err.message : "Something went wrong. Please try again.");
@@ -105,6 +96,7 @@ export function EarlyAccessForm() {
               label="Name"
               type="text"
               autoComplete="name"
+              disabled={disabled}
               required
               error={errors.name}
             />
@@ -117,7 +109,7 @@ export function EarlyAccessForm() {
             autoComplete="email"
             inputMode="email"
             maxLength={254}
-            disabled={!ready || status === "submitting"}
+            disabled={disabled}
             required
             error={errors.email}
           />
@@ -129,6 +121,7 @@ export function EarlyAccessForm() {
                 label="Company"
                 type="text"
                 autoComplete="organization"
+                disabled={disabled}
                 required
                 error={errors.company}
               />
@@ -138,6 +131,7 @@ export function EarlyAccessForm() {
                 label="Your role"
                 placeholder="Choose your role"
                 defaultValue=""
+                disabled={disabled}
                 required
                 error={errors.role}
               >
@@ -153,9 +147,9 @@ export function EarlyAccessForm() {
 
         <div className={styles.actions}>
           <Button type="submit" disabled={!ready} block loading={status === "submitting"}>
-            Join early access
+            Request early access
           </Button>
-          <SignupNotice id="cta-consent" />
+          <SignupNotice id="cta-consent" mode={ctaFormMode} />
         </div>
       </form>
 
@@ -165,7 +159,7 @@ export function EarlyAccessForm() {
           <div ref={messageRef} tabIndex={-1} className={styles.success}>
             <p className={`t-h2 ${styles.successTitle}`}>You’re on the list.</p>
             <p className={`t-body ${styles.successBody}`}>
-              We’ll email you when early access opens.
+              Thanks for your interest. We’ll be in touch personally when your place is ready.
             </p>
           </div>
         ) : null}
