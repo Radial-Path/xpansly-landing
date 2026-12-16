@@ -181,11 +181,11 @@ export function Nav() {
           </ul>
 
           <Button
-            href={`#${sectionIds.cta}`}
+            href={`#${sectionIds.seeItInAction}`}
             className={styles.cta}
-            onClick={(e) => go(e, sectionIds.cta, false)}
+            onClick={(e) => go(e, sectionIds.seeItInAction, false)}
           >
-            Join early access
+            See it in action
           </Button>
 
           <button
@@ -220,12 +220,12 @@ export function Nav() {
             ))}
           </ul>
           <Button
-            href={`#${sectionIds.cta}`}
+            href={`#${sectionIds.seeItInAction}`}
             block
             className={styles.sheetCta}
-            onClick={(e) => go(e, sectionIds.cta, true)}
+            onClick={(e) => go(e, sectionIds.seeItInAction, true)}
           >
-            Join early access
+            See it in action
           </Button>
         </div>
       </nav>

@@ -2,12 +2,11 @@ import { Chip, Section } from "@/components/ui";
 import { PlanetCanvas } from "@/components/ui/PlanetArt/PlanetCanvas";
 import { SIGNUP_SCENE } from "@/components/ui/PlanetArt/scenes";
 import { sectionIds } from "@/config/site";
-import { EarlyAccessForm } from "./EarlyAccessForm";
 import styles from "./CtaFooter.module.css";
-import { ASSETS, basePath } from "@/lib/paths";
+import { ASSETS } from "@/lib/paths";
 
 /**
- * Be first in. + footer (Figma 848:24337).
+ * Early access + footer (Figma 848:24337).
  * CtaSection renders inside <main>. SiteFooter renders directly after </main> so it is a real
  * contentinfo landmark. The background art and scrim live in CtaSection and extend under the footer
  * (the section reserves --footer-h of bottom padding; SiteFooter is pulled up over it with a negative
@@ -47,20 +46,13 @@ export function CtaSection() {
       <div className={`container grid ${styles.cta}`}>
         <div className={styles.content}>
           <div className={styles.intro}>
-            <Chip>Now opening early access</Chip>
+            <Chip>Early access</Chip>
             <h2 id="cta-title" className={`t-display ${styles.title}`}>
-              Be first in.
+              Coming soon.
             </h2>
             <p className={`t-body-lg ${styles.lede}`}>
-              We’re opening Xpansly to a small group of B2B tech teams first. Tell us a little about you and
-              we’ll be in touch personally.
+              Sign-ups are currently paused. We’ll open Xpansly to a small group of B2B tech teams first.
             </p>
-          </div>
-
-          <div className={`glass glass-rim ${styles.formGlass}`}>
-            <div className={styles.formCard}>
-              <EarlyAccessForm />
-            </div>
           </div>
         </div>
       </div>
@@ -83,11 +75,7 @@ export function SiteFooter() {
         className={styles.logo}
       />
       <p className={`t-label-sm ${styles.legal}`}>
-        © 2026 Xpansly · GDPR-native · Built in the UK ·{" "}
-        {/* TODO(privacy): /privacy does not exist yet; build the page or update this href. */}
-        <a href={`${basePath}/privacy`} className={styles.link}>
-          Privacy Policy
-        </a>
+        © 2026 Xpansly · GDPR-native · Built in the UK
       </p>
     </footer>
   );

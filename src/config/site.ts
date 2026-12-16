@@ -5,7 +5,7 @@ export const site = {
   url: "https://xpansly.ai",
   title: "Xpansly | The GTM Operating System for B2B Growth",
   description:
-    "Xpansly is the GTM Operating System for B2B growth. See every account and everyone in the buying committee in one system. Now opening early access.",
+    "Xpansly is the GTM Operating System for B2B growth. See every account and everyone in the buying committee in one system.",
 } as const;
 
 /** In-page anchors used by the nav. Section components use these ids. */
