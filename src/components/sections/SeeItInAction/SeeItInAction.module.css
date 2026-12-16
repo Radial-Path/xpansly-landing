@@ -65,22 +65,22 @@
   outline-offset: 2px;
 }
 
+/*
+ * Cross-fade with opacity only. Do not add a delayed `visibility` transition here: Chrome can leave
+ * children (the lazily inserted <img>) with a stale inherited `visibility: hidden`, which showed as a
+ * blank screen with only the ring visible. Inactive layers are aria-hidden and take no pointer events.
+ */
 .layer {
   position: absolute;
   inset: 0;
   opacity: 0;
-  visibility: hidden;
-  transition:
-    opacity 400ms ease-in-out,
-    visibility 0s linear 400ms;
+  pointer-events: none;
+  transition: opacity 400ms ease-in-out;
 }
 
 .layer[data-active] {
   opacity: 1;
-  visibility: visible;
-  transition:
-    opacity 400ms ease-in-out,
-    visibility 0s;
+  pointer-events: auto;
 }
 
 .shot {
